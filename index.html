@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>내 첫 웹사이트</title>
+  <style>
+    /* 전체 페이지 기본 스타일 */
+    body {
+      font-family: system-ui, -apple-system, "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", Arial, sans-serif;
+      margin: 40px;
+      line-height: 1.4;
+    }
+
+    /* 헤더: 제목과 검색창을 가로로 정렬 */
+    .header {
+      display: flex;
+      justify-content: space-between; /* 왼쪽 제목, 오른쪽 검색 */
+      align-items: center;             /* 수직 가운데 정렬 */
+      gap: 20px;
+      max-width: 900px;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 1.6rem;
+    }
+
+    /* 검색폼 스타일 */
+    .search-form {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .search-input {
+      padding: 8px 12px;
+      font-size: 0.95rem;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      min-width: 220px; /* 원하는 너비로 조절 */
+    }
+
+    .search-button {
+      padding: 8px 12px;
+      font-size: 0.95rem;
+      border: 1px solid #2b6cb0;
+      background: white;
+      cursor: pointer;
+      border-radius: 6px;
+    }
+
+    .search-button:hover {
+      background: #f0f8ff;
+    }
+
+    /* 반응형: 화면 작아지면 검색창이 줄어들거나 제목 밑으로 내려감 */
+    @media (max-width: 520px) {
+      .header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+      }
+      .search-input {
+        width: 100%;
+        min-width: 0;
+      }
+      .search-form {
+        justify-content: flex-end;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <h1>현명한 소비</h1>
+
+    <!-- 검색 폼: 엔터 치면 submit 이벤트 발생 -->
+    <form class="search-form" id="searchForm" role="search" aria-label="사이트 검색">
+      <label for="q" class="sr-only" style="position:absolute;left:-9999px;">검색어</label>
+      <input
+        class="search-input"
+        id="q"
+        name="q"
+        type="search"
+        placeholder="검색어를 입력하세요"
+        aria-label="검색어 입력"
+        autocomplete="off"
+      />
+      <button type="submit" class="search-button">검색</button>
+    </form>
+  </header>
+
+  <main>
+    <p>저는 벌써 웹사이트를 만들어 버렸죠 😎</p>
+  </main>
+
+  <script>
+    // 간단한 검색 동작(데모용)
+    // 제출하면 입력값을 가져와서 alert로 보여주고, 콘솔에도 기록함.
+    // 실제 검색 기능(서버 검색 등)을 연결하려면 fetch로 API 호출하거나
+    // query를 받아서 다른 페이지로 이동하면 됩니다.
+    const form = document.getElementById('searchForm');
+    form.addEventListener('submit', function (e) {
+      e.preventDefault(); // 실제 폼 제출 방지 (페이지 리로드 막음)
+      const q = document.getElementById('q').value.trim();
+      if (!q) {
+        alert('검색어를 입력하세요.');
+        return;
+      }
+      // 데모 동작: 결과 페이지로 이동시키려면 아래 주석 해제
+      // location.href = `/search.html?q=${encodeURIComponent(q)}`;
+
+      // 현재는 데모용으로 alert와 console.log
+      alert(`검색어: ${q}`);
+      console.log('검색어 제출됨:', q);
+    });
+  </script>
+</body>
+</html>
